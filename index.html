@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der politische Wochenbericht · Hilfe & Training</title>
+<meta name="description" content="Hilfen, Beispiele und Übungen für den politischen Wochenbericht im Fach GPG, Klasse 10.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1d3557; --blue:#2f6fb3; --blue-l:#e6f0fa; --teal:#1f8a7a; --teal-l:#e2f4f1;
+    --orange:#e07a1f; --orange-d:#b85f10; --orange-l:#fdf0e2; --red:#c8423a; --red-l:#fbe7e5;
+    --purple:#6c4bb4; --purple-l:#efeafa; --yellow:#f6c344; --yellow-l:#fff7dd;
+    --green:#2e8b57; --green-l:#e4f4ea; --ink:#1f2430; --muted:#5b6473; --line:#dfe3ea; --bg:#f6f7fb;
+    --r:18px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { margin:0; font-family:"Fira Sans",system-ui,sans-serif; color:var(--ink); background:var(--bg); font-size:17px; line-height:1.5; }
+  h1,h2,h3,.pop { font-family:"Poppins","Fira Sans",sans-serif; }
+  h2 { font-size:1.55rem; line-height:1.2; margin:0 0 .4rem; color:var(--navy); display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+  h3 { font-size:1.08rem; margin:0 0 .35rem; }
+  p { margin:.3rem 0 .8rem; }
+  a { color:var(--blue); }
+  .wrap { max-width:920px; margin:0 auto; padding:0 16px; }
+  button { font:inherit; cursor:pointer; }
+
+  /* Navigation */
+  nav.top { position:sticky; top:0; z-index:50; background:rgba(29,53,87,.96); backdrop-filter:blur(6px); }
+  nav.top .wrap { display:flex; gap:6px; overflow-x:auto; padding:9px 12px; scrollbar-width:none; }
+  nav.top .wrap::-webkit-scrollbar { display:none; }
+  nav.top a { flex:none; color:#fff; text-decoration:none; font-family:Poppins; font-weight:600; font-size:.86rem; padding:6px 12px; border-radius:99px; background:rgba(255,255,255,.12); }
+  nav.top a:hover, nav.top a.on { background:var(--yellow); color:var(--navy); }
+
+  /* Hero */
+  header.hero { position:relative; color:#fff; min-height:330px; display:flex; align-items:flex-end; background:#14233c url(img/reichstag.jpg) center 35%/cover; }
+  header.hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,35,60,.25) 0%,rgba(20,35,60,.92) 75%); }
+  header.hero .wrap { position:relative; padding-top:60px; padding-bottom:28px; width:100%; }
+  .kicker { font-family:Poppins; font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; opacity:.9; }
+  header.hero h1 { font-size:clamp(2rem,6vw,3.1rem); line-height:1.05; margin:.3rem 0 .6rem; }
+  header.hero p { max-width:600px; font-size:1.05rem; margin:0; }
+  .credit { font-size:.7rem; color:var(--muted); }
+  header.hero .credit { position:absolute; right:12px; bottom:6px; color:rgba(255,255,255,.75); }
+  .sticker { position:absolute; right:22px; top:22px; width:96px; height:96px; border-radius:50%; background:var(--yellow); color:var(--navy); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:Poppins; font-weight:800; transform:rotate(8deg); box-shadow:0 6px 16px rgba(0,0,0,.3); line-height:1.05; text-align:center; }
+  .sticker b { font-size:1.45rem; }
+  .sticker span { font-size:.72rem; font-weight:600; }
+
+  section.sec { padding:34px 0 10px; }
+  .card { background:#fff; border-radius:var(--r); padding:20px; box-shadow:0 2px 0 rgba(0,0,0,.04), 0 6px 24px rgba(29,53,87,.06); margin-bottom:16px; }
+  .lead { font-size:1.05rem; color:#333a48; }
+  .num { display:inline-flex; width:40px; height:40px; border-radius:50%; color:#fff; align-items:center; justify-content:center; font-family:Poppins; font-weight:800; font-size:1.2rem; flex:none; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .chip { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:99px; padding:4px 12px; margin:0 6px 8px 0; font-size:.93rem; }
+  .tip { border-radius:14px; padding:14px 16px; margin:12px 0; }
+  .tip.y { background:var(--yellow-l); } .tip.g { background:var(--green-l); } .tip.r { background:var(--red-l); } .tip.b { background:var(--blue-l); } .tip.p { background:var(--purple-l); } .tip.t { background:var(--teal-l); } .tip.o { background:var(--orange-l); }
+  .btn { border:0; border-radius:99px; padding:10px 18px; font-family:Poppins; font-weight:700; font-size:.95rem; background:var(--navy); color:#fff; }
+  .btn.alt { background:#fff; color:var(--navy); border:2px solid var(--navy); }
+  .btn:active { transform:scale(.97); }
+  .badge { display:inline-block; font-family:Poppins; font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; padding:3px 10px; border-radius:99px; color:#fff; background:var(--purple); }
+  ul.clean { padding-left:1.1rem; margin:.3rem 0 .6rem; } ul.clean li { margin-bottom:.3rem; }
+
+  /* Overview steps */
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:16px; }
+  .step { display:block; text-decoration:none; color:inherit; border-radius:var(--r); padding:16px; transition:transform .15s; }
+  .step:hover { transform:translateY(-3px); }
+  .step .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:1.8rem; }
+  .step h3 { margin-bottom:4px; }
+  .step p { margin:0; font-size:.93rem; }
+
+  /* Timeline */
+  .tl { display:flex; height:64px; border-radius:14px; overflow:hidden; margin-top:10px; }
+  .tl div { color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:Poppins; font-weight:600; font-size:.74rem; line-height:1.15; border-right:3px solid #fff; padding:0 4px; }
+  .tl div:last-child { border-right:0; }
+  .tl b { font-size:1rem; }
+
+  /* Quiz politisch */
+  .q-item { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 0; border-bottom:1px dashed var(--line); }
+  .q-item:last-child { border-bottom:0; }
+  .q-item .head { flex:1 1 240px; font-weight:500; }
+  .q-item .opts button { border:2px solid var(--line); background:#fff; border-radius:99px; padding:6px 12px; margin-right:6px; font-weight:700; }
+  .q-item .fb { flex-basis:100%; font-size:.92rem; display:none; border-radius:10px; padding:8px 12px; }
+  .q-item.done .fb { display:block; }
+  .q-item.right .fb { background:var(--green-l); } .q-item.wrong .fb { background:var(--red-l); }
+  .score { font-family:Poppins; font-weight:700; color:var(--navy); }
+
+  /* W-Fragen Flipkarten */
+  .flips { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .flip { perspective:800px; height:128px; border:0; padding:0; background:none; }
+  .flip .in { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+  .flip.on .in { transform:rotateY(180deg); }
+  .flip .f, .flip .b { position:absolute; inset:0; border-radius:14px; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; text-align:center; }
+  .flip .f { background:var(--orange); color:#fff; }
+  .flip .f b { font-family:Poppins; font-size:1.3rem; }
+  .flip .f small { opacity:.9; font-size:.78rem; margin-top:4px; }
+  .flip .b { background:var(--orange-l); color:var(--ink); transform:rotateY(180deg); font-size:.86rem; line-height:1.3; }
+
+  /* Meinungsbaukasten */
+  .builder label { display:block; font-weight:700; font-size:.9rem; margin:10px 0 4px; }
+  .builder select, .builder input, .checker textarea { width:100%; font:inherit; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:#fff; }
+  .builder .row { display:grid; grid-template-columns:minmax(150px,240px) 1fr; gap:8px; }
+  @media (max-width:560px) { .builder .row { grid-template-columns:1fr; } }
+  .preview { background:#fff; border-left:6px solid var(--teal); border-radius:12px; padding:14px 16px; margin-top:14px; font-size:1.05rem; min-height:56px; }
+  .meter { height:14px; border-radius:99px; background:#e8ebf1; overflow:hidden; margin-top:10px; }
+  .meter span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--orange),var(--yellow),var(--green)); transition:width .4s; }
+  .starters { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+  .starters div { background:#fff; border-radius:12px; padding:12px; font-size:.93rem; }
+  .starters p { margin:.2rem 0; }
+
+  /* Methoden */
+  .methods { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .m { background:#fff; border:2px solid var(--line); border-radius:var(--r); padding:16px; transition:transform .25s, box-shadow .25s, border-color .25s; }
+  .m.pick { border-color:var(--yellow); box-shadow:0 0 0 6px rgba(246,195,68,.35); transform:scale(1.03); }
+  .m .hd { display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .m .ic { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex:none; }
+  .m .time { font-size:.8rem; color:var(--muted); }
+  .m .ex { border-radius:12px; padding:10px 12px; font-size:.93rem; margin-top:8px; }
+  .m .ex b { display:block; font-family:Poppins; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; }
+  .dice { font-size:1.4rem; display:inline-block; }
+  .dice.roll { animation:roll .6s ease; }
+  @keyframes roll { 0%{transform:rotate(0)} 100%{transform:rotate(720deg)} }
+
+  /* Fragen */
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+  .vs > div { border-radius:12px; padding:10px 12px; font-size:.95rem; }
+  .vs .bad { background:var(--red-l); } .vs .good { background:var(--green-l); }
+  .vs small { display:block; color:var(--muted); font-size:.8rem; margin-top:4px; }
+  @media (max-width:560px) { .vs { grid-template-columns:1fr; } }
+  .train .pair { display:grid; gap:8px; }
+  .train .pair button { text-align:left; border:2px solid var(--line); background:#fff; border-radius:14px; padding:12px 14px; font-size:.98rem; }
+  .train .pair button.ok { border-color:var(--green); background:var(--green-l); }
+  .train .pair button.no { border-color:var(--red); background:var(--red-l); }
+  .train .fb { margin-top:10px; font-size:.95rem; min-height:24px; }
+  .prog { display:flex; gap:6px; margin-bottom:12px; }
+  .prog span { flex:1; height:8px; border-radius:99px; background:#e8ebf1; }
+  .prog span.ok { background:var(--green); } .prog span.no { background:var(--red); } .prog span.cur { background:var(--yellow); }
+  .ladder { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .ladder div { border-radius:14px; padding:12px 14px; font-size:.95rem; }
+  .ladder b { font-family:Poppins; display:block; font-size:.85rem; margin-bottom:4px; }
+  .checker textarea { min-height:70px; resize:vertical; }
+  .hooks label { display:flex; gap:10px; align-items:flex-start; background:#fff; border-radius:12px; padding:10px 12px; margin-top:8px; cursor:pointer; }
+  .hooks input { width:22px; height:22px; flex:none; margin-top:2px; accent-color:var(--green); }
+  .hint { border-radius:12px; padding:10px 12px; margin-top:10px; font-size:.95rem; display:none; }
+  .kit span { display:inline-block; background:#fff; border:2px solid #cdbdf0; border-radius:99px; padding:5px 12px; margin:0 6px 8px 0; font-size:.93rem; cursor:pointer; }
+  .kit span:hover { background:var(--purple-l); }
+
+  /* Team */
+  .names { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .names input { font:inherit; padding:10px 12px; border:2px solid var(--line); border-radius:12px; width:100%; }
+  .task { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap; }
+  .task .t { flex:1 1 220px; }
+  .task .t small { color:var(--muted); }
+  .seg { display:inline-flex; border:2px solid var(--purple); border-radius:99px; overflow:hidden; }
+  .seg button { border:0; background:#fff; color:var(--purple); font-weight:700; padding:6px 14px; min-width:44px; }
+  .seg button.on { background:var(--purple); color:#fff; }
+  .balance { display:flex; height:34px; border-radius:99px; overflow:hidden; margin-top:14px; font-family:Poppins; font-weight:700; font-size:.85rem; color:#fff; }
+  .balance div { display:flex; align-items:center; justify-content:center; transition:flex .4s; white-space:nowrap; overflow:hidden; }
+
+  /* Timer */
+  .timer { text-align:center; }
+  .clock { font-family:Poppins; font-weight:800; font-size:clamp(3rem,14vw,5rem); color:var(--navy); line-height:1; margin:6px 0; font-variant-numeric:tabular-nums; }
+  .clock.over { color:var(--red); }
+  .phase { font-family:Poppins; font-weight:700; font-size:1.1rem; padding:6px 16px; border-radius:99px; display:inline-block; color:#fff; background:var(--purple); }
+  .tbar { position:relative; display:flex; height:22px; border-radius:99px; overflow:hidden; margin:16px 0 6px; }
+  .tbar div { height:100%; opacity:.35; }
+  .tbar .needle { position:absolute; top:-4px; bottom:-4px; width:4px; background:var(--ink); left:0; border-radius:4px; opacity:1; }
+  .tctrl { display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+
+  /* Bewertung */
+  .pts { width:100%; border-collapse:collapse; }
+  .pts td { padding:10px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .pts tr:last-child td { border-bottom:0; }
+  .pts .c { font-weight:700; white-space:nowrap; }
+  .pts .q { color:#3b4352; font-size:.92rem; }
+  .pts .n { font-family:Poppins; font-weight:800; text-align:right; }
+  .dots i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:3px; }
+  @media (max-width:600px) { .pts .q { display:none; } .dots i { width:8px; height:8px; margin-right:2px; } }
+  .grades { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:10px; }
+  .grades div { border-radius:12px; text-align:center; padding:8px 2px; color:#fff; font-size:.72rem; }
+  .grades b { display:block; font-family:Poppins; font-size:1.4rem; line-height:1.1; }
+
+  /* Checkliste */
+  .cl label { display:flex; gap:12px; align-items:flex-start; background:#fff; border-radius:12px; padding:11px 14px; margin-bottom:8px; cursor:pointer; border:2px solid transparent; }
+  .cl input { width:22px; height:22px; flex:none; accent-color:var(--green); margin-top:2px; }
+  .cl label.done { border-color:var(--green); background:var(--green-l); }
+  .clbar { height:16px; border-radius:99px; background:#e8ebf1; overflow:hidden; margin:6px 0 14px; }
+  .clbar span { display:block; height:100%; width:0; background:var(--green); transition:width .4s; }
+
+  footer { padding:30px 0 50px; color:var(--muted); font-size:.82rem; }
+  .totop { position:fixed; right:14px; bottom:14px; width:46px; height:46px; border-radius:50%; background:var(--yellow); color:var(--navy); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1.3rem; box-shadow:0 4px 12px rgba(0,0,0,.2); z-index:40; }
+
+  .confetti { position:fixed; top:-30px; font-size:26px; z-index:100; pointer-events:none; animation:fall 1.8s linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(540deg); opacity:.6; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="start">
+  <div class="sticker"><b>10 Min</b><span>zu zweit ⏱️</span></div>
+  <div class="wrap">
+    <div class="kicker">GPG · Klasse 10 · Hilfe &amp; Training</div>
+    <h1>📰 Der politische Wochenbericht</h1>
+    <p>Hier findet ihr alles, was nicht mehr aufs Blatt gepasst hat: Beispiele, Mini-Quiz, einen Fragen-Checker, einen Probe-Timer und mehr. Springt einfach zu dem, was ihr gerade braucht!</p>
+  </div>
+  <span class="credit">Foto: Jürgen Matern / Wikimedia Commons</span>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a href="#ueberblick">🗺️ Überblick</a>
+  <a href="#thema">🔎 Thema</a>
+  <a href="#zusammenfassen">📝 Zusammenfassen</a>
+  <a href="#stellung">💬 Stellungnahme</a>
+  <a href="#aktivieren">🙋 Aktivieren</a>
+  <a href="#frage">❓ Diskussionsfrage</a>
+  <a href="#team">🤝 Team</a>
+  <a href="#timer">⏱️ Probe-Timer</a>
+  <a href="#bewertung">🏆 Bewertung</a>
+  <a href="#checkliste">📋 Checkliste</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ÜBERBLICK -->
+<section class="sec" id="ueberblick">
+  <h2>🗺️ Euer Auftrag in 4 Schritten</h2>
+  <p class="lead">Ihr stellt zu zweit eine aktuelle politische Nachricht vor, sagt eure Meinung dazu und bringt die Klasse zum Mitdiskutieren. Tippt auf einen Schritt!</p>
+  <div class="steps">
+    <a class="step" href="#thema" style="background:var(--blue-l)"><div class="top"><span class="num" style="background:var(--blue)">1</span>🔎</div><h3 style="color:var(--blue)">Thema finden</h3><p>Eine aktuelle Meldung aus Innen- oder Außenpolitik.</p></a>
+    <a class="step" href="#zusammenfassen" style="background:var(--orange-l)"><div class="top"><span class="num" style="background:var(--orange)">2</span>📝</div><h3 style="color:var(--orange-d)">Zusammenfassen</h3><p>Kurz, klar und mit Material erklären.</p></a>
+    <a class="step" href="#stellung" style="background:var(--teal-l)"><div class="top"><span class="num" style="background:var(--teal)">3</span>💬</div><h3 style="color:var(--teal)">Stellung nehmen</h3><p>Einordnen – und jeder sagt seine Meinung.</p></a>
+    <a class="step" href="#aktivieren" style="background:var(--purple-l)"><div class="top"><span class="num" style="background:var(--purple)">4</span>🙋</div><h3 style="color:var(--purple)">Klasse einbeziehen</h3><p>Aktivieren und eine gute Diskussionsfrage stellen.</p></a>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>⏱️ So teilt ihr die 10 Minuten ein</h3>
+    <div class="tl">
+      <div style="flex:1;background:var(--purple)"><b>1</b>Einstieg</div>
+      <div style="flex:4;background:var(--orange)"><b>4 Min.</b>Zusammenfassung</div>
+      <div style="flex:2;background:var(--teal)"><b>2 Min.</b>Stellung&shy;nahme</div>
+      <div style="flex:3;background:var(--navy)"><b>3 Min.</b>Diskussion</div>
+    </div>
+    <p style="margin-top:10px">✅ <b>8–12 Minuten</b> = Zeit eingehalten &nbsp;·&nbsp; ⚠️ <b>mehr als 12 Minuten</b> = Punktabzug. Testet es mit dem <a href="#timer">Probe-Timer</a>!</p>
+  </div>
+</section>
+
+<!-- THEMA -->
+<section class="sec" id="thema">
+  <h2><span class="num" style="background:var(--blue)">1</span> Thema finden 🔎</h2>
+  <p class="lead">Ihr wählt <b>eine</b> aktuelle Meldung – als 🎬 Videoclip, 💻 Onlineartikel oder 📰 Zeitungsartikel. Innen- oder Außenpolitik, ganz wie ihr wollt.</p>
+
+  <div class="grid2">
+    <div class="card" style="background:var(--blue-l)">
+      <h3 style="color:var(--blue)">🇩🇪 Innenpolitik</h3>
+      <p class="credit" style="font-size:.85rem">Was passiert in Deutschland und Bayern?</p>
+      <span class="chip">Wahlalter 16</span><span class="chip">Handyverbot an Schulen</span><span class="chip">Wehrdienst für junge Menschen</span><span class="chip">Mindestlohn</span><span class="chip">Preis des Deutschlandtickets</span><span class="chip">neue Gesetze aus dem Bundestag</span>
+    </div>
+    <div class="card" style="background:var(--teal-l); padding:0; overflow:hidden">
+      <img src="img/eu.jpg" alt="Plenarsaal des Europäischen Parlaments in Straßburg" style="width:100%; height:150px; object-fit:cover; display:block">
+      <div style="padding:16px 20px 12px">
+        <h3 style="color:var(--teal)">🌍 Außenpolitik &amp; EU</h3>
+        <span class="chip">Entscheidungen der EU</span><span class="chip">Krieg in der Ukraine</span><span class="chip">Wahlen in anderen Ländern</span><span class="chip">Klimakonferenzen</span><span class="chip">Handel &amp; Zölle</span>
+        <div class="credit">Foto: David Iliff, CC BY-SA 3.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🤔 Mini-Quiz: Ist das politisch?</h3>
+    <p>Politisch ist es, wenn es um <b>Entscheidungen oder Streitfragen</b> geht, die viele Menschen betreffen – z. B. von Regierung, Parlament, Parteien, Gerichten oder der EU. Testet euch!</p>
+    <div id="polquiz"></div>
+    <p class="score" id="polscore"></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="display:flex; gap:14px; align-items:flex-start">
+      <div style="flex:1">
+        <h3>📡 Gute Quellen</h3>
+        <ul class="clean">
+          <li><b>tagesschau.de</b> &amp; „tagesschau in 100 Sekunden"</li>
+          <li><b>BR24</b> – Nachrichten aus Bayern</li>
+          <li><b>ZDFheute</b></li>
+          <li><b>nachrichtenleicht.de</b> – Nachrichten in einfacher Sprache</li>
+          <li>eure <b>Tageszeitung</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>⚠️ Aufpassen bei Social Media</h3>
+      <p>Nur Kanäle von <b>seriösen Redaktionen</b> (z. B. tagesschau auf Instagram) – keine Posts von Privatpersonen oder Influencern.</p>
+      <div class="tip y" style="margin-bottom:0">✍️ Notiert eure <b>Quelle: Name + Datum</b> der Meldung. Das gehört in den Vortrag!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZUSAMMENFASSEN -->
+<section class="sec" id="zusammenfassen">
+  <h2><span class="num" style="background:var(--orange)">2</span> Zusammenfassen 📝</h2>
+  <p class="lead">Erklärt die Nachricht so, dass <b>alle</b> sie verstehen. Die W-Fragen sind euer Gerüst. <b>Tippt auf die Karten</b> – hinten steht ein Beispiel zum Thema „Wahlalter 16".</p>
+  <div class="flips" id="flips"></div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>👍 So wird's verständlich</h3>
+      <ul class="clean">
+        <li><b>Eigene Worte</b> statt Text ablesen – Stichwortkarten helfen.</li>
+        <li><b>Schwierige Begriffe erklären</b>: „Koalition = Parteien, die zusammen regieren."</li>
+        <li><b>Der Oma-Test:</b> Würde eure Oma (oder kleine Schwester) es verstehen? 👵</li>
+        <li><b>Zahlen vergleichen:</b> „27 Länder – das sind mehr als in unserer Klasse Schüler sitzen."</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden">
+      <img src="img/zeitungen.jpg" alt="Stapel Tageszeitungen" style="width:100%; height:130px; object-fit:cover; display:block">
+      <div style="padding:14px 20px">
+        <h3>🖼️ Material zeigen</h3>
+        <p style="margin-bottom:4px">Fotos, Karten, Grafiken, Statistiken oder ein kurzer Clip machen euren Vortrag anschaulich. Clips <b>höchstens 1 Minute</b>. <b>Quelle angeben!</b></p>
+        <div class="credit">Foto: Roland Unger, CC BY-SA 3.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="tip r">❌ <b>Häufige Fehler:</b> zu viele Details · Zahlen ohne Erklärung · alles vom Handy ablesen · Fremdwörter, die man selbst nicht versteht.</div>
+</section>
+
+<!-- STELLUNGNAHME -->
+<section class="sec" id="stellung">
+  <h2><span class="num" style="background:var(--teal)">3</span> Stellung nehmen 💬</h2>
+  <p class="lead"><b>Jeder von euch</b> nimmt Stellung (ca. 1 Minute pro Person). Ihr müsst <b>nicht</b> derselben Meinung sein – das macht die Diskussion sogar spannender!</p>
+  <div class="grid2">
+    <div class="card" style="background:var(--teal-l)">
+      <h3>🧩 Teil 1: Einordnen</h3>
+      <p>Warum ist das Thema wichtig? Wen betrifft es? Was hängt damit zusammen?</p>
+      <div class="tip" style="background:#fff;margin-bottom:0"><i>„Die Debatte über das Wahlalter 16 ist wichtig, weil es darum geht, wer bei Wahlen mitbestimmen darf – also auch wir."</i></div>
+    </div>
+    <div class="card" style="background:var(--teal-l)">
+      <h3>🧠 Teil 2: Eigene Meinung</h3>
+      <p>Was denkt ihr? <b>Immer begründen!</b></p>
+      <div class="tip" style="background:#fff;margin-bottom:0"><i>„Ich finde Wählen ab 16 gut, weil Entscheidungen über Schule und Klima vor allem uns Jüngere betreffen."</i></div>
+    </div>
+  </div>
+
+  <div class="card builder">
+    <h3>🏗️ Meinungs-Baukasten: Baut euren Satz!</h3>
+    <p>Die Formel: <b>Meinung + weil + Beispiel = starke Meinung 💪</b></p>
+    <label>1. Meinung</label>
+    <div class="row">
+      <select id="b1s"><option>Ich finde es richtig, dass</option><option>Ich finde es falsch, dass</option><option>Ich bin dafür, dass</option><option>Ich bin dagegen, dass</option><option>Mich überzeugt nicht, dass</option></select>
+      <input id="b1" placeholder="… 16-Jährige wählen dürfen">
+    </div>
+    <label>2. Begründung</label>
+    <div class="row">
+      <select id="b2s"><option>weil</option><option>denn</option><option>Ein wichtiger Grund ist, dass</option></select>
+      <input id="b2" placeholder="… Politik auch über unsere Zukunft entscheidet">
+    </div>
+    <label>3. Beispiel</label>
+    <div class="row">
+      <select id="b3s"><option>Zum Beispiel</option><option>Das sieht man daran, dass</option><option>Ein Beispiel dafür ist:</option></select>
+      <input id="b3" placeholder="… beim Klimaschutz, der uns am längsten betrifft">
+    </div>
+    <div class="preview" id="bprev"><span class="credit" style="font-size:.95rem">Hier erscheint euer Satz …</span></div>
+    <div class="meter"><span id="bmeter"></span></div>
+    <p id="bmsg" style="font-weight:700;margin-top:6px"></p>
+  </div>
+
+  <div class="card" style="background:var(--teal-l)">
+    <h3>🗯️ Satzanfänge zum Mitnehmen</h3>
+    <div class="starters">
+      <div><b>🧩 Einordnen</b><p>Das Thema ist wichtig, weil …</p><p>Das betrifft vor allem …</p><p>Für uns Jugendliche bedeutet das …</p></div>
+      <div><b>🗯️ Meinung sagen</b><p>Ich finde es richtig / falsch, dass …</p><p>Ich bin dafür / dagegen, dass …</p><p>Mich überzeugt (nicht), dass …</p></div>
+      <div><b>🔗 Begründen</b><p>…, weil …</p><p>Ein Grund dafür ist …</p><p>Das sieht man zum Beispiel daran, dass …</p></div>
+      <div><b>⚖️ Andere Meinung</b><p>Ich sehe das anders als [Name], denn …</p><p>Einerseits …, andererseits …</p><p>Da stimme ich nur teilweise zu, weil …</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AKTIVIEREN -->
+<section class="sec" id="aktivieren">
+  <h2><span class="num" style="background:var(--purple)">4</span> Teil A: Klasse aktivieren 🙋</h2>
+  <p class="lead">Baut <b>mindestens eine</b> Methode ein, bei der <b>alle</b> mitmachen. Keine Idee? Lasst den Würfel entscheiden!</p>
+  <p><button class="btn" id="rollbtn"><span class="dice" id="dice">🎲</span> Methode würfeln</button></p>
+  <div class="methods" id="methods"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="tip g" style="margin:0"><b>✅ So klappt's:</b> Sagt klar an, <b>was</b> alle tun sollen und <b>wie lange</b>. Fragt nach: „<b>Warum</b> hast du dich dort hingestellt?" Am besten gleich <b>am Anfang</b>!</div>
+    <div class="tip r" style="margin:0"><b>❌ Das ist keine Aktivierung:</b> „Habt ihr noch Fragen?" · „Kennt ihr das Thema schon?" · nur ein Video zeigen.</div>
+  </div>
+</section>
+
+<!-- DISKUSSIONSFRAGE -->
+<section class="sec" id="frage">
+  <h2><span class="num" style="background:var(--purple)">4</span> Teil B: Die Diskussionsfrage ❓</h2>
+  <p class="lead">Eure Frage soll die Klasse <b>ins Gespräch bringen</b> – mit <b>unterschiedlichen Meinungen</b>. Prüft sie mit dem <b>3-Haken-Test</b>:</p>
+  <div class="grid3">
+    <div class="tip g" style="margin:0"><b>✅ 1. Passt sie zum Thema?</b><br>Sie hat direkt mit eurer Nachricht zu tun.</div>
+    <div class="tip g" style="margin:0"><b>✅ 2. Können alle mitreden?</b><br>Mit euren Infos kann jeder antworten.</div>
+    <div class="tip g" style="margin:0"><b>✅ 3. Ist sie offen?</b><br>Nicht nur „Ja" oder „Nein" als Antwort.</div>
+  </div>
+
+  <div class="card train" style="margin-top:16px">
+    <h3>🏋️ Fragen-Training: Welche Frage ist besser?</h3>
+    <div class="prog" id="tprog"></div>
+    <p id="tq" class="pop" style="font-weight:700"></p>
+    <div class="pair" id="tpair"></div>
+    <div class="fb" id="tfb"></div>
+    <p style="margin-top:10px"><button class="btn alt" id="tnext" style="display:none">Weiter ➜</button></p>
+  </div>
+
+  <div class="card">
+    <h3>🔍 So nicht – so schon!</h3>
+    <div class="vs"><div class="bad">❌ „Findet ihr das gut?"<small>Nur Ja/Nein, und unklar: Was genau?</small></div><div class="good">✅ „Was spricht für und was gegen ein Handyverbot an Schulen? Wie würdet ihr entscheiden?"</div></div>
+    <div class="vs"><div class="bad">❌ „Wann hat der Bundestag das Gesetz beschlossen?"<small>Wissensfrage – keine Meinung nötig.</small></div><div class="good">✅ „Welche Folgen hat das neue Gesetz für junge Leute wie uns?"</div></div>
+    <div class="vs"><div class="bad">❌ „Ist Klimaschutz wichtig?"<small>Da sagen alle Ja – keine Diskussion.</small></div><div class="good">✅ „Wer sollte beim Klimaschutz am meisten tun: die Politik, die Firmen oder jeder Einzelne? Warum?"</div></div>
+    <div class="vs"><div class="bad">❌ „Was haltet ihr von der Politik der USA?"<small>Viel zu groß – dazu fehlen Infos.</small></div><div class="good">✅ „Wie sollte die EU reagieren, wenn die USA neue Zölle einführen? Begründet eure Meinung."</div></div>
+    <div class="vs"><div class="bad">❌ „Habt ihr davon schon gehört?"<small>Keine Diskussionsfrage, nur Abfrage.</small></div><div class="good">✅ „Stellt euch vor, ihr wärt Abgeordnete: Würdet ihr für einen Pflichtdienst für alle 18-Jährigen stimmen? Warum (nicht)?"</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🪜 Vom Thema zur Top-Frage</h3>
+    <div class="ladder">
+      <div style="background:var(--red-l)"><b>😐 Schwach</b>„Findet ihr Wahlalter 16 gut?"</div>
+      <div style="background:var(--yellow-l)"><b>🙂 Besser</b>„Sollten 16-Jährige wählen dürfen? Begründet eure Meinung."</div>
+      <div style="background:var(--green-l)"><b>🤩 Top</b>„Was spricht für, was gegen Wählen ab 16 – und wie würdet ihr entscheiden?"</div>
+    </div>
+  </div>
+
+  <div class="card checker" style="background:var(--purple-l)">
+    <h3>🧪 Frage-Checker: Testet eure eigene Frage!</h3>
+    <p>Tipp: Ein Satzanfang aus dem <b>Baukasten</b> hilft. Tippt drauf, dann landet er im Feld.</p>
+    <div class="kit" id="kit"></div>
+    <textarea id="myq" placeholder="Schreibt hier eure Diskussionsfrage …"></textarea>
+    <div class="hint" id="autohint"></div>
+    <div class="hooks">
+      <label><input type="checkbox" class="hk"> <span><b>Passt zum Thema:</b> Die Frage hat direkt mit unserer Nachricht zu tun.</span></label>
+      <label><input type="checkbox" class="hk"> <span><b>Alle können mitreden:</b> Wir haben im Vortrag alle Infos gegeben, die man zum Antworten braucht.</span></label>
+      <label><input type="checkbox" class="hk"> <span><b>Offen:</b> Man kann nicht nur mit „Ja" oder „Nein" antworten.</span></label>
+    </div>
+    <div class="hint" id="hookok" style="background:var(--green-l)">🎉 <b>Alle 3 Haken!</b> Eure Frage ist startklar.</div>
+    <div class="tip y" style="margin-bottom:0">🛟 <b>Rettungs-Trick:</b> Eure Frage ist eine Ja/Nein-Frage? Hängt einfach an: <b>„Warum?"</b> oder <b>„Begründet eure Meinung!"</b></div>
+  </div>
+
+  <div class="tip b">🎤 <b>Diskussion leiten:</b> Nach der Frage <b>5 Sekunden warten</b> – auch wenn's sich lang anfühlt. Verschiedene Leute drannehmen. Am Ende kurz zusammenfassen: „Die meisten sind dafür, weil …, einige dagegen, weil …"</div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="team">
+  <h2>🤝 Teamarbeit: Wer macht was?</h2>
+  <p class="lead">Ihr bekommt <b>beide dieselbe Note</b> – und Teamarbeit wird bewertet. Ziel: Jeder spricht etwa <b>5 Minuten</b>. Verteilt die Aufgaben und schaut auf die Waage!</p>
+  <div class="card">
+    <div class="names"><input id="nA" placeholder="Name Person A"><input id="nB" placeholder="Name Person B"></div>
+    <div id="tasks"></div>
+    <div class="balance" id="bal"><div id="balA" style="background:var(--blue);flex:1">A</div><div id="balB" style="background:var(--orange);flex:1">B</div></div>
+    <p id="balmsg" style="font-weight:700;margin-top:8px;text-align:center"></p>
+  </div>
+  <div class="tip p">🏓 <b>Ping-Pong-Prinzip:</b> Wechselt euch ab – nicht erst 5 Minuten A, dann 5 Minuten B. Und sprecht die Übergänge ab: „Dazu erzählt euch jetzt Lena mehr …"</div>
+</section>
+
+<!-- TIMER -->
+<section class="sec" id="timer">
+  <h2>⏱️ Probe-Timer</h2>
+  <p class="lead">Probt euren Vortrag einmal komplett. Der Timer zeigt euch, in welcher Phase ihr gerade sein solltet.</p>
+  <div class="card timer">
+    <span class="phase" id="phase">Bereit?</span>
+    <div class="clock" id="clock">00:00</div>
+    <div class="tbar" id="tbar">
+      <div style="flex:1;background:var(--purple)"></div><div style="flex:4;background:var(--orange)"></div><div style="flex:2;background:var(--teal)"></div><div style="flex:3;background:var(--navy)"></div><div style="flex:2;background:var(--red)"></div>
+      <span class="needle" id="needle"></span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)"><span>0</span><span>Ziel: 10 Min.</span><span>12</span></div>
+    <div class="tctrl"><button class="btn" id="tstart">▶ Start</button><button class="btn alt" id="treset">↺ Zurück</button></div>
+    <p id="tmsg" style="margin-top:12px;font-weight:700"></p>
+  </div>
+</section>
+
+<!-- BEWERTUNG -->
+<section class="sec" id="bewertung">
+  <h2>🏆 So wird bewertet</h2>
+  <p class="lead">Einfache mündliche Note · <b>50 Punkte</b> · beide bekommen dieselbe Note.</p>
+  <div class="card">
+    <table class="pts" id="pts"></table>
+  </div>
+  <div class="card">
+    <h3>🎓 Notenschlüssel</h3>
+    <div class="grades">
+      <div style="background:#2e8b57"><b>1</b>50–45,5</div><div style="background:#5fa645"><b>2</b>45–38,5</div><div style="background:#c9a227"><b>3</b>38–28,5</div><div style="background:#e07a1f"><b>4</b>28–19,5</div><div style="background:#c8423a"><b>5</b>19–12,5</div><div style="background:#8c2b25"><b>6</b>12–0</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLISTE -->
+<section class="sec" id="checkliste">
+  <h2>📋 Checkliste vor dem Vortrag</h2>
+  <p class="lead">Hakt ab, was ihr schon erledigt habt. Der Balken zeigt, wie startklar ihr seid!</p>
+  <div class="card cl">
+    <div class="clbar"><span id="clbar"></span></div>
+    <div id="clist"></div>
+    <p id="clmsg" class="score" style="text-align:center"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Der politische Wochenbericht</b> · GPG · Klasse 10 · Hilfe- und Trainingsseite zum Infoblatt</p>
+    <p>Bildnachweise (alle über Wikimedia Commons, zugeschnitten): Reichstagsgebäude – Jürgen Matern / Wikimedia Commons · Europäisches Parlament – David Iliff, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Zeitungsstapel – Roland Unger, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+  </div>
+</footer>
+
+<a class="totop" href="#start" aria-label="Nach oben">⬆</a>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem('wb_' + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem('wb_' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function confetti() {
+    var em = ['🎉','⭐','✅','🎊','🏆'];
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement('span'); s.className = 'confetti';
+      s.textContent = em[i % em.length];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDelay = (Math.random() * .6) + 's';
+      document.body.appendChild(s);
+      setTimeout(function (el) { return function () { el.remove(); }; }(s), 2600);
+    }
+  }
+
+  /* Navigation: aktiven Abschnitt markieren */
+  var links = document.querySelectorAll('nav.top a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) {
+            var on = a.getAttribute('href') === '#' + e.target.id;
+            a.classList.toggle('on', on);
+            if (on) { var c = a.parentNode; if (a.offsetLeft < c.scrollLeft || a.offsetLeft + a.offsetWidth > c.scrollLeft + c.clientWidth) c.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' }); }
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section.sec').forEach(function (s) { io.observe(s); });
+  }
+
+  /* Quiz: Ist das politisch? */
+  var pol = [
+    ['Bundestag beschließt eine Erhöhung des Mindestlohns', true, 'Richtig: Der Bundestag entscheidet etwas, das Millionen Beschäftigte betrifft.'],
+    ['Popstar veröffentlicht ein neues Album', false, 'Spannend, aber keine politische Entscheidung.'],
+    ['EU-Staaten einigen sich auf neue Klimaziele', true, 'Genau: Die EU trifft Entscheidungen für alle Mitgliedsländer.'],
+    ['Landtag diskutiert über Handyregeln an Schulen', true, 'Ja! Der Landtag ist das Parlament in Bayern – und das Thema betrifft euch direkt.'],
+    ['FC Bayern gewinnt 3:1 gegen Dortmund', false, 'Sport – keine Politik. Anders wäre es z. B. bei einem Streit über Steuergeld für ein Stadion.'],
+    ['Neues Smartphone kommt in den Handel', false, 'Nur ein Produkt. Politisch würde es, wenn es um ein Gesetz zum Datenschutz ginge.']
+  ];
+  var polRight = 0, polDone = 0;
+  pol.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'q-item';
+    d.innerHTML = '<div class="head">„' + q[0] + '"</div><div class="opts"><button data-a="1">✅ politisch</button><button data-a="0">❌ nicht politisch</button></div><div class="fb"></div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        if (d.classList.contains('done')) return;
+        var ok = (b.dataset.a === '1') === q[1];
+        d.classList.add('done', ok ? 'right' : 'wrong');
+        b.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+        d.querySelector('.fb').textContent = (ok ? '👍 ' : '🤔 Nicht ganz. ') + q[2];
+        polDone++; if (ok) polRight++;
+        if (polDone === pol.length) {
+          $('polscore').textContent = 'Ergebnis: ' + polRight + ' von ' + pol.length + ' richtig ' + (polRight >= 5 ? '🏆 Profi!' : '– schaut euch die Erklärungen an!');
+          if (polRight === pol.length) confetti();
+        }
+      };
+    });
+    $('polquiz').appendChild(d);
+  });
+
+  /* W-Fragen Flipkarten */
+  var w = [
+    ['Wer?', 'ist beteiligt?', 'Bundestag, Parteien, Jugendverbände'],
+    ['Was?', 'ist passiert?', 'Es wird diskutiert, ob 16-Jährige den Bundestag wählen dürfen.'],
+    ['Wann?', 'ist es passiert?', 'Diese Woche, z. B. „am Dienstag"'],
+    ['Wo?', 'ist es passiert?', 'Im Bundestag in Berlin'],
+    ['Warum?', 'gibt es das Thema?', 'Junge Menschen sollen mehr mitbestimmen können.'],
+    ['Wie weiter?', 'Was passiert jetzt?', 'Abstimmung, neues Gesetz oder alles bleibt, wie es ist?']
+  ];
+  w.forEach(function (x) {
+    var b = document.createElement('button'); b.className = 'flip';
+    b.innerHTML = '<div class="in"><div class="f"><b>' + x[0] + '</b><small>' + x[1] + '</small><small>👆 antippen</small></div><div class="b">' + x[2] + '</div></div>';
+    b.onclick = function () { b.classList.toggle('on'); };
+    $('flips').appendChild(b);
+  });
+
+  /* Meinungs-Baukasten */
+  function build() {
+    var p1 = $('b1').value.trim(), p2 = $('b2').value.trim(), p3 = $('b3').value.trim();
+    var parts = [];
+    if (p1) parts.push($('b1s').value + ' ' + p1.replace(/^[.…\s]+/, ''));
+    if (p2) parts.push($('b2s').value + ' ' + p2.replace(/^[.…\s]+/, ''));
+    var s = parts.join(', ');
+    if (s) s += '.';
+    if (p3) s += ' ' + $('b3s').value + ' ' + p3.replace(/^[.…\s]+/, '') + '.';
+    $('bprev').innerHTML = s ? '„' + esc(s.replace(/\.\./g, '.')) + '"' : '<span class="credit" style="font-size:.95rem">Hier erscheint euer Satz …</span>';
+    var n = (p1 ? 1 : 0) + (p2 ? 1 : 0) + (p3 ? 1 : 0);
+    $('bmeter').style.width = (n / 3 * 100) + '%';
+    $('bmsg').textContent = ['', '🙂 Gut – jetzt noch begründen!', '😃 Stark! Mit einem Beispiel wird es unschlagbar.', '💪 Perfekt: Meinung + Begründung + Beispiel!'][n];
+  }
+  ['b1','b2','b3','b1s','b2s','b3s'].forEach(function (id) { $(id).addEventListener('input', build); });
+
+  /* Methoden */
+  var meth = [
+    ['👍', 'Daumen-Abfrage', 'ca. 30 Sek.', 'var(--yellow-l)', 'Ihr stellt eine Frage. Alle zeigen gleichzeitig: Daumen hoch = ja, zur Seite = unsicher, runter = nein.', '„Sollte es an allen Schulen ein Handyverbot geben? Zeigt es mit dem Daumen – jetzt!"'],
+    ['🧭', 'Meinungslinie', 'ca. 2 Min.', 'var(--teal-l)', 'Eine Wand = „stimme voll zu", die andere = „stimme gar nicht zu". Alle stellen sich dazwischen. 2–3 Leute erklären ihren Platz.', '„Stellt euch auf: Ein Pflichtdienst für alle 18-Jährigen ist eine gute Idee."'],
+    ['🎯', 'Quiz / Schätzfrage', 'ca. 1 Min.', 'var(--blue-l)', 'Ihr stellt 1–3 Fragen mit A, B, C. Die Klasse antwortet per Handzeichen. Dann löst ihr auf.', '„Wie viele Länder gehören zur EU? A) 19  B) 27  C) 35"'],
+    ['⚡', 'Blitzlicht', 'ca. 1 Min.', 'var(--orange-l)', '4–5 Mitschüler sagen nacheinander ein Wort oder einen kurzen Satz. Ihr nehmt sie dran.', '„Was fällt euch als Erstes zum Wort ‚Wehrdienst‘ ein? Ein Wort pro Person!"'],
+    ['🗣️', 'Murmelphase', 'ca. 1–2 Min.', 'var(--green-l)', 'Alle besprechen eine Frage kurz mit dem Sitznachbarn. Danach berichten 2 Paare.', '„Überlegt zu zweit: Was würde sich für euch ändern, wenn ihr schon mit 16 wählen dürftet?"'],
+    ['🖼️', 'Bild-Rätsel', 'ca. 1 Min.', 'var(--red-l)', 'Ihr zeigt zum Einstieg ein Foto ohne Erklärung. Die Klasse rät, worum es geht.', '„Schaut euch das Foto an: Wo ist das? Was glaubt ihr, worüber wird hier gerade entschieden?"']
+  ];
+  meth.forEach(function (m) {
+    var d = document.createElement('div'); d.className = 'm';
+    d.innerHTML = '<div class="hd"><div class="ic" style="background:' + m[3] + '">' + m[0] + '</div><div><h3 style="margin:0">' + m[1] + '</h3><div class="time">⏱️ ' + m[2] + '</div></div></div><p style="margin:.2rem 0 0;font-size:.95rem">' + m[4] + '</p><div class="ex" style="background:' + m[3] + '"><b>Beispiel</b>' + m[5] + '</div>';
+    $('methods').appendChild(d);
+  });
+  $('rollbtn').onclick = function () {
+    var cards = document.querySelectorAll('.m'), dice = $('dice'), k = 0, steps = 9 + Math.floor(Math.random() * 6);
+    dice.classList.remove('roll'); void dice.offsetWidth; dice.classList.add('roll');
+    var t = setInterval(function () {
+      cards.forEach(function (c) { c.classList.remove('pick'); });
+      cards[k % cards.length].classList.add('pick');
+      k++;
+      if (k > steps) { clearInterval(t); cards[(k - 1) % cards.length].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }, 110);
+  };
+
+  /* Fragen-Training */
+  var tr = [
+    ['Thema: Handyverbot an Schulen', ['„Findet ihr das gut?"', '„Was spricht für und was gegen ein Handyverbot an unserer Schule?"'], 1, 'Die zweite Frage ist offen und zeigt genau, worum es geht.'],
+    ['Thema: Wehrdienst', ['„Welche Folgen hätte ein Pflichtdienst für eure Pläne nach der Schule?"', '„Wann wurde im Bundestag über den Wehrdienst abgestimmt?"'], 0, 'Die zweite ist eine Wissensfrage – da gibt es nichts zu diskutieren.'],
+    ['Thema: Klimaschutz', ['„Ist Klimaschutz wichtig?"', '„Wer sollte beim Klimaschutz am meisten tun: Politik, Firmen oder jeder Einzelne?"'], 1, 'Bei „Ist Klimaschutz wichtig?" sagen alle Ja – keine Diskussion.'],
+    ['Thema: Wahlalter 16', ['„Was haltet ihr so von Politik?"', '„Sollten 16-Jährige den Bundestag wählen dürfen? Begründet eure Meinung!"'], 1, 'Die erste ist viel zu allgemein. Die zweite ist dank „Begründet!" gerettet.'],
+    ['Thema: Preis des Deutschlandtickets', ['„Wer sollte das Ticket bezahlen: alle Steuerzahler oder nur die, die es nutzen? Warum?"', '„Fahrt ihr Bus?"'], 0, '„Fahrt ihr Bus?" ist nur eine Abfrage – keine Meinung, keine Diskussion.']
+  ];
+  var ti = 0, tres = [];
+  function tdraw() {
+    var p = '';
+    for (var i = 0; i < tr.length; i++) p += '<span class="' + (tres[i] === true ? 'ok' : tres[i] === false ? 'no' : i === ti ? 'cur' : '') + '"></span>';
+    $('tprog').innerHTML = p;
+    $('tnext').style.display = 'none'; $('tfb').textContent = '';
+    if (ti >= tr.length) {
+      var r = tres.filter(Boolean).length;
+      $('tq').textContent = 'Geschafft! ' + r + ' von ' + tr.length + ' richtig ' + (r === tr.length ? '🏆' : '💪');
+      $('tpair').innerHTML = '<button id="tagain">↺ Nochmal üben</button>';
+      $('tagain').onclick = function () { ti = 0; tres = []; tdraw(); };
+      if (r === tr.length) confetti();
+      return;
+    }
+    var q = tr[ti];
+    $('tq').textContent = q[0];
+    $('tpair').innerHTML = '';
+    q[1].forEach(function (txt, j) {
+      var b = document.createElement('button'); b.textContent = txt;
+      b.onclick = function () {
+        if (tres[ti] !== undefined) return;
+        var ok = j === q[2]; tres[ti] = ok;
+        $('tpair').children[q[2]].classList.add('ok');
+        if (!ok) b.classList.add('no');
+        $('tfb').textContent = (ok ? '✅ Richtig! ' : '❌ Leider nicht. ') + q[3];
+        $('tnext').style.display = 'inline-block';
+        var spans = $('tprog').children; spans[ti].className = ok ? 'ok' : 'no';
+      };
+      $('tpair').appendChild(b);
+    });
+  }
+  $('tnext').onclick = function () { ti++; tdraw(); };
+  tdraw();
+
+  /* Frage-Checker */
+  var kit = ['Was spricht für und was gegen …?', 'Wie würdet ihr entscheiden, wenn …?', 'Welche Folgen hat … für …?', 'Wer sollte …? Warum?', 'Stellt euch vor, ihr wärt …', 'Welche Lösung ist besser: A oder B? Warum?', 'Was müsste passieren, damit …?'];
+  kit.forEach(function (k) {
+    var s = document.createElement('span'); s.textContent = k;
+    s.onclick = function () { $('myq').value = k; $('myq').focus(); check(); };
+    $('kit').appendChild(s);
+  });
+  function check() {
+    var v = $('myq').value.trim(), h = $('autohint'), msg = '', bg = 'var(--yellow-l)';
+    if (!v) { h.style.display = 'none'; return; }
+    var first = v.replace(/^[„"»\s]+/, '').split(/\s+/)[0].toLowerCase();
+    var yesno = ['ist','sind','findet','findest','habt','hat','kann','können','könnt','sollte','sollten','soll','wollt','gibt','wisst','kennt','seid','würdet','darf','dürfen','muss','müssen','glaubt','fahrt','macht','meint'];
+    var wq = ['was','wie','warum','wieso','weshalb','welche','welcher','welches','wer','inwiefern','stellt'];
+    var reason = /warum|wieso|weshalb|begründ/i.test(v);
+    if (v.split(/\s+/).length < 4) { msg = '✏️ Eure Frage ist noch sehr kurz. Sagt genau, worum es geht!'; }
+    else if (yesno.indexOf(first) > -1 && !reason) { msg = '⚠️ Achtung, das klingt nach einer <b>Ja/Nein-Frage</b>. Rettungs-Trick: Hängt „Warum?" oder „Begründet eure Meinung!" an.'; bg = 'var(--red-l)'; }
+    else if (first === 'wann' || first === 'wo') { msg = '🤔 „Wann" und „Wo" sind oft <b>Wissensfragen</b>. Fragt lieber nach Meinungen oder Folgen.'; }
+    else if (wq.indexOf(first) > -1 || reason) { msg = '👍 Guter Start: Die Frage klingt <b>offen</b>. Prüft jetzt noch die drei Haken!'; bg = 'var(--green-l)'; }
+    else { msg = '🔎 Prüft genau: Kann man mehr als nur „Ja" oder „Nein" antworten?'; }
+    if (v.indexOf('…') > -1) { msg = '✏️ Ersetzt noch die Pünktchen „…" durch euer Thema!'; bg = 'var(--yellow-l)'; }
+    h.innerHTML = msg; h.style.background = bg; h.style.display = 'block';
+  }
+  $('myq').addEventListener('input', check);
+  var hooks = document.querySelectorAll('.hk');
+  hooks.forEach(function (c) {
+    c.onchange = function () {
+      var all = Array.prototype.every.call(hooks, function (x) { return x.checked; });
+      $('hookok').style.display = all ? 'block' : 'none';
+      if (all) confetti();
+    };
+  });
+
+  /* Team / Rollenplan */
+  var tasks = [
+    ['🙋 Einstieg & Aktivierung', 1],
+    ['📝 Zusammenfassung Teil 1: Wer? Was? Wann? Wo?', 2],
+    ['📝 Zusammenfassung Teil 2: Warum? Wie geht es weiter?', 2],
+    ['❓ Diskussionsfrage stellen', 0.5],
+    ['🎤 Diskussion leiten', 2.5],
+    ['🖼️ Material vorbereiten', 0, 'Vorbereitung – zählt nicht zur Redezeit']
+  ];
+  var assign = store.get('team') || {};
+  function nm(x) { var v = $('n' + x).value.trim(); return v || x; }
+  function drawTasks() {
+    var html = '';
+    tasks.forEach(function (t, i) {
+      html += '<div class="task"><div class="t">' + t[0] + (t[1] ? ' <small>(≈ ' + String(t[1]).replace('.', ',') + ' Min.)</small>' : '') + (t[2] ? '<br><small>' + t[2] + '</small>' : '') + '</div><div class="seg"><button data-i="' + i + '" data-p="A" class="' + (assign[i] === 'A' ? 'on' : '') + '">' + esc(nm('A')) + '</button><button data-i="' + i + '" data-p="B" class="' + (assign[i] === 'B' ? 'on' : '') + '">' + esc(nm('B')) + '</button></div></div>';
+    });
+    html += '<div class="task"><div class="t">💬 Eigene Stellungnahme <small>(je ≈ 1 Min.)</small></div><b style="color:var(--purple)">✔ beide!</b></div>';
+    $('tasks').innerHTML = html;
+    $('tasks').querySelectorAll('.seg button').forEach(function (b) {
+      b.onclick = function () { var i = b.dataset.i; assign[i] = assign[i] === b.dataset.p ? null : b.dataset.p; store.set('team', assign); drawTasks(); };
+    });
+    var a = 1, bb = 1;
+    tasks.forEach(function (t, i) { if (assign[i] === 'A') a += t[1]; if (assign[i] === 'B') bb += t[1]; });
+    $('balA').style.flex = a; $('balB').style.flex = bb;
+    $('balA').textContent = nm('A') + ' ≈ ' + String(a).replace('.', ',') + ' Min.';
+    $('balB').textContent = nm('B') + ' ≈ ' + String(bb).replace('.', ',') + ' Min.';
+    var open = tasks.filter(function (t, i) { return !assign[i]; }).length, diff = Math.abs(a - bb);
+    $('balmsg').textContent = open ? '👆 Noch ' + open + ' Aufgabe(n) verteilen.' : diff <= 1 ? '⚖️ Super, die Redezeit ist fair verteilt!' : '⚠️ Ungleich verteilt – tauscht noch eine Aufgabe.';
+  }
+  ['A','B'].forEach(function (x) {
+    var saved = store.get('name' + x); if (saved) $('n' + x).value = saved;
+    $('n' + x).addEventListener('input', function () { store.set('name' + x, $('n' + x).value); drawTasks(); });
+  });
+  drawTasks();
+
+  /* Probe-Timer */
+  var phases = [[0, 'Einstieg & Aktivierung', 'var(--purple)'], [60, 'Zusammenfassung', 'var(--orange)'], [300, 'Stellungnahme', 'var(--teal)'], [420, 'Diskussionsfrage & Diskussion', 'var(--navy)'], [600, 'Zeit ist um – jetzt abschließen!', 'var(--orange)'], [720, 'Über 12 Minuten – Punktabzug!', 'var(--red)']];
+  var tStart = null, tAcc = 0, tInt = null;
+  function tsec() { return tAcc + (tStart ? (Date.now() - tStart) / 1000 : 0); }
+  function tick() {
+    var s = tsec(), m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    $('clock').textContent = (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+    $('clock').classList.toggle('over', s >= 720);
+    var p = phases[0]; phases.forEach(function (x) { if (s >= x[0]) p = x; });
+    if (s > 0) { $('phase').textContent = p[1]; $('phase').style.background = p[2]; }
+    $('needle').style.left = Math.min(100, s / 720 * 100) + '%';
+    $('tmsg').textContent = s >= 480 && s <= 720 && !tStart ? '✅ Im Zielbereich (8–12 Min.)!' : '';
+  }
+  $('tstart').onclick = function () {
+    if (tStart) { tAcc = tsec(); tStart = null; clearInterval(tInt); $('tstart').textContent = '▶ Weiter'; tick(); }
+    else { tStart = Date.now(); tInt = setInterval(tick, 250); $('tstart').textContent = '⏸ Pause'; }
+  };
+  $('treset').onclick = function () { tStart = null; tAcc = 0; clearInterval(tInt); $('tstart').textContent = '▶ Start'; $('phase').textContent = 'Bereit?'; $('phase').style.background = 'var(--purple)'; tick(); };
+
+  /* Bewertung */
+  var crit = [['📚 Inhalt', 10, '#2f6fb3', 'Stimmen die Fakten? Habt ihr alle W-Fragen beantwortet?'], ['💡 Verständlichkeit', 10, '#e07a1f', 'Versteht die Klasse alles? Erklärt ihr Begriffe? Zeigt ihr Material?'], ['💬 Stellungnahme', 5, '#1f8a7a', 'Wird eure Meinung deutlich und begründet?'], ['❓ Diskussionsfrage', 5, '#6c4bb4', 'Besteht eure Frage den 3-Haken-Test?'], ['🙋 Einbezug der Klasse', 5, '#9a7fd6', 'Gibt es eine aktivierende Methode? Fordert ihr zum Mitdiskutieren auf?'], ['🤝 Teamarbeit', 5, '#c8423a', 'Sprecht ihr etwa gleich viel? Klappen die Übergänge?'], ['🗞️ Aktualität', 5, '#2e8b57', 'Habt ihr ein aktuelles politisches Thema gewählt?'], ['⏱️ Zeitmanagement', 5, '#1d3557', '8–12 Minuten? Am geplanten Termin gehalten?']];
+  $('pts').innerHTML = crit.map(function (c) {
+    var d = ''; for (var i = 0; i < c[1]; i++) d += '<i style="background:' + c[2] + '"></i>';
+    return '<tr><td class="c">' + c[0] + '</td><td class="q">' + c[3] + '</td><td class="dots">' + d + '</td><td class="n">' + c[1] + '</td></tr>';
+  }).join('') + '<tr><td class="c">Gesamt</td><td class="q"></td><td></td><td class="n">50</td></tr>';
+
+  /* Checkliste */
+  var cl = ['Wir haben <b>eine aktuelle Meldung</b> ausgewählt und die <b>Quelle</b> notiert.', 'Wir beantworten alle <b>W-Fragen</b>.', 'Wir erklären <b>schwierige Begriffe</b>.', 'Wir haben <b>Material</b> (Foto, Grafik, Karte, Clip) vorbereitet.', '<b>Jeder</b> hat eine eigene <b>Meinung mit Begründung</b>.', 'Wir haben eine <b>Aktivierung</b> geplant.', 'Unsere Diskussionsfrage besteht den <b>3-Haken-Test</b>.', 'Wir haben die <b>Aufgaben fair verteilt</b>.', 'Wir haben <b>einmal geprobt – mit Stoppuhr</b> ⏱️', 'Wir kennen unseren <b>Termin</b> im Vortragsplan.'];
+  var clState = store.get('check') || [];
+  function drawCl() {
+    $('clist').innerHTML = cl.map(function (t, i) { return '<label class="' + (clState[i] ? 'done' : '') + '"><input type="checkbox" data-i="' + i + '"' + (clState[i] ? ' checked' : '') + '><span>' + t + '</span></label>'; }).join('');
+    var n = clState.filter(Boolean).length;
+    $('clbar').style.width = (n / cl.length * 100) + '%';
+    $('clmsg').textContent = n === cl.length ? '🚀 Startklar! Viel Erfolg beim Wochenbericht!' : n + ' von ' + cl.length + ' erledigt';
+    $('clist').querySelectorAll('input').forEach(function (c) {
+      c.onchange = function () { clState[c.dataset.i] = c.checked; store.set('check', clState); var was = n; drawCl(); if (c.checked && clState.filter(Boolean).length === cl.length) confetti(); };
+    });
+  }
+  drawCl();
+})();
+</script>
+</body>
+</html>
